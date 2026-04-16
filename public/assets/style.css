@@ -1,0 +1,168 @@
+/* --- Core Dashboard Structure --- */
+.dashboard-wrapper {
+    display: flex; /* Creates the horizontal split between sidebar and content */
+    min-height: 100vh;
+}
+
+/* --- Sidebar Styling --- */
+.sidebar {
+    width: 280px; /* Width for the left-side navigation */
+    background-color: #1e293b; /* Deep slate professional look */
+    color: white;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 2rem 1.5rem;
+    background-color: #0f172a; /* Darker header for the business name */
+}
+
+.sidebar-nav {
+    padding: 1rem 0;
+}
+
+.nav-item {
+    display: block;
+    padding: 0.8rem 1.5rem;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.nav-item:hover, .nav-item.active {
+    background-color: #334155;
+    color: white;
+    border-left: 4px solid #3b82f6; /* Blue indicator on the left side */
+}
+
+/* --- Content Area Styling --- */
+.main-content {
+    flex-grow: 1; /* Ensures content takes up the remaining space */
+    background-color: #f8fafc;
+    padding: 20px;
+}
+
+/* --- Stat Cards (Dashboard Overview) --- */
+.stat-card {
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.2s;
+    background: white;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.border-left-primary { border-left: 5px solid #3b82f6 !important; }
+.border-left-success { border-left: 5px solid #10b981 !important; }
+.border-left-info { border-left: 5px solid #06b6d4 !important; }
+
+/* --- Rice Menu side-by-side Layout --- */
+.rice-container {
+    display: flex;
+    flex-direction: row; /* Forces form and table to stay side-by-side */
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Adjusting Card Proportions */
+.form-card {
+    flex: 0 0 350px; /* Fixed width for the 'Add Product' card */
+}
+
+.table-card {
+    flex: 1; /* Table card expands to fill the rest of the sidebar space */
+}
+
+/* --- Responsive fix for mobile --- */
+@media (max-width: 992px) {
+    .dashboard-wrapper {
+        flex-direction: column; /* Stack sidebar on top for small screens */
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .rice-container {
+        flex-direction: column; /* Stack form on top of table on mobile */
+    }
+    .form-card, .table-card {
+        width: 100%;
+        flex: none;
+    }
+}
+
+/* --- Welcome Page Styles --- */
+.welcome-page {
+    background: url('https://images.unsplash.com/photo-1536633100227-28045649987f?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    margin: 0;
+}
+
+.welcome-overlay {
+    background: rgba(15, 23, 42, 0.7); /* Matching your sidebar slate color with transparency */
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.welcome-card {
+    border-radius: 20px !important;
+    overflow: hidden;
+    backdrop-filter: blur(10px); /* Modern frosted glass effect */
+    background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.welcome-card h1 {
+    color: #1e293b;
+    letter-spacing: -1px;
+}
+
+.brand-icon {
+    width: 80px;
+    height: 80px;
+    background: #f1f5f9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* Button Refinement */
+.btn-lg {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background-color: #3b82f6;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* Sidebar Highlighting */
+.nav-item.active {
+    background-color: #334155 !important;
+    color: #3b82f6 !important;
+    border-left: 4px solid #3b82f6;
+    font-weight: bold;
+}
+
+/* Fix main content padding so cards don't touch the edges */
+.main-content {
+    padding: 30px !important;
+    overflow-y: auto;
+}
